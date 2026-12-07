@@ -1,6 +1,6 @@
 # Sky & Pool for WiZ
 
-[Download the early-access skill bundle](https://github.com/prichardsondev/sky-and-pool-wiz/releases/download/v0.1.0/Sky-and-Pool-WiZ-Skill.zip) and unzip it.
+[Download the early-access skill bundle](https://github.com/prichardsondev/sky-and-pool-wiz/releases/download/v0.1.1/Sky-and-Pool-WiZ-Skill.zip) and unzip it.
 
 Use a coding agent on the computer that will run Sky & Pool. If you have a WiZ color bulb, your phone needs the WiZ app for the initial pairing. You can also try an on-screen light without a bulb.
 

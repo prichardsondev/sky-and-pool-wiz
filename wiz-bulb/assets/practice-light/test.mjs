@@ -117,8 +117,20 @@ try {
     assert.equal(await liveMode.isChecked(), true);
     await liveMode.press('ArrowLeft');
     assert.equal(await previewMode.isChecked(), true);
-    await page.getByRole('switch', { name: 'Power' }).press('Space');
+    const power = page.getByRole('switch', { name: 'Power' });
+    const powerError = 'The bulb did not respond.';
+    await page.route(origin + '/light', route => {
+      if (route.request().method() !== 'PUT') return route.continue();
+      return route.fulfill({ status: 502, json: { error: powerError } });
+    });
+    await power.press('Space');
+    await page.locator('#note').filter({ hasText: powerError }).waitFor();
+    assert.equal(await power.isEnabled(), true);
+    assert.equal(await power.getAttribute('aria-checked'), 'true');
+    await page.unroute(origin + '/light');
+    await power.press('Space');
     await page.locator('#status').filter({ hasText: /^Off$/ }).waitFor();
+    await page.locator('#note').waitFor({ state: 'hidden' });
 
     const field = page.locator('#field');
     const swatch = page.locator('#preview-swatch');
@@ -333,7 +345,7 @@ try {
     await set.waitFor({ state: 'visible' });
     await drag(.72, .76, .20, .68);
     await tool('get_light', {}, true, finalLive.rgb, null, dimmed);
-    console.log('Browser and MCP passed: live and manual modes, sky, pool, brightness, touch, presets, and keyboard.');
+    console.log('Browser and MCP passed: power retry, live and manual modes, sky, pool, brightness, touch, presets, and keyboard.');
   } else {
     await request('PUT', { on: false });
     await tool('get_light', {}, false, red);

@@ -183,7 +183,7 @@ function paint() {
   previewMode.disabled = liveMode.disabled = busy;
   const hint = live ? 'Drag to change the bulb as you go.' : 'Adjust the preview, then choose Set light.';
   if (modeHint.textContent !== hint) modeHint.textContent = hint;
-  power.disabled = !writable || !confirmed || !note.hidden || waiting;
+  power.disabled = !writable || !confirmed || waiting;
   refresh.disabled = waiting;
   get('exact-preview').disabled = busy;
   apply.hidden = live;
@@ -294,6 +294,7 @@ async function sync(command) {
   busy = true;
   const applied = command && command === draft?.command ? draft : undefined;
   if (applied) apply.dataset.sending = 'true';
+  if (typeof command?.on === 'boolean') status.textContent = command.on ? 'Turning on…' : 'Turning off…';
   note.hidden = true;
   paint();
 
