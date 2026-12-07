@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05060a">
+  <title>Sky &amp; Pool — Practice Light</title>
+  <link rel="stylesheet" href="./page.css">
+  <script type="module" src="./page.mjs"></script>
+</head>
+<body data-writable="{{WRITABLE}}">
+  <main>
+    <header class="device glass">
+      <button id="power" type="button" role="switch" aria-label="Power" aria-checked="false" disabled><span aria-hidden="true"></span></button>
+      <span class="dot" aria-hidden="true"></span>
+      <div>
+        <h1>Practice Light</h1>
+        <p class="reading" aria-live="polite">
+          <span id="mode">Checking light</span>
+          <span aria-hidden="true">·</span>
+          <span id="status"></span>
+        </p>
+      </div>
+      <button id="refresh" type="button" aria-label="Refresh status" disabled><span aria-hidden="true">↻</span></button>
+    </header>
+
+    <p id="read-only" class="notice glass" hidden>This page can check the bulb’s status.</p>
+    <p id="note" class="notice glass" role="alert" hidden></p>
+
+    <section id="mix" aria-label="Sky &amp; Pool" hidden>
+      <div class="mixer-bar">
+        <div class="field-reading glass" aria-live="polite">
+          <span id="preview-swatch" aria-hidden="true"></span>
+          <span id="preview-status">Current light</span>
+        </div>
+        <div class="mixer-actions">
+          <div class="mode-picker glass" role="group" aria-label="Color mode" aria-describedby="mode-hint">
+            <label class="mode-choice">
+              <input class="visually-hidden" type="radio" name="color-mode" id="preview-mode" checked>
+              <span class="mode-expression"><span class="mode-symbol held-light" aria-hidden="true"></span><span>Preview</span></span>
+            </label>
+            <label class="mode-choice">
+              <input class="visually-hidden" type="radio" name="color-mode" id="live-mode">
+              <span class="mode-expression"><span class="mode-symbol connected-light" aria-hidden="true"><span></span></span><span>Live</span></span>
+            </label>
+          </div>
+          <p class="visually-hidden" id="mode-hint">Adjust the preview, then choose Set light.</p>
+          <div class="field-actions">
+            <button id="reset" type="button" hidden>Reset</button>
+            <button id="apply-color" class="transfer" type="button" aria-disabled="true">Set light</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field" id="field" tabindex="0" role="group" aria-label="Sky and pool" aria-describedby="mix-hint">
+        <canvas id="glow" aria-hidden="true"></canvas>
+        <p class="region sky" aria-hidden="true">Sky <span>·</span> White light</p>
+        <div id="divider" class="divider" role="separator" tabindex="0" aria-label="Sky and pool divider"
+          aria-orientation="horizontal" aria-valuemin="30" aria-valuemax="62" aria-valuenow="47" aria-valuetext="Sky takes 47 percent"></div>
+        <p class="region pool" aria-hidden="true">Pool <span>·</span> Color</p>
+        <p class="visually-hidden" id="mix-hint">Drag in the sky for warmer or cooler white. Tap a color in the pool or drag between colors to blend them. Use the arrow keys to move and plus or minus for brightness.</p>
+        <div id="wells" class="wells" role="group" aria-label="Pool colors"></div>
+        <label class="brightness">
+          Brightness
+          <span class="brightness-rail glass">
+            <input id="brightness" type="range" min="10" max="100" value="75">
+          </span>
+          <output id="brightness-value" aria-hidden="true">75%</output>
+        </label>
+      </div>
+
+      <footer class="scene-dock">
+        <div id="scenes" class="scenes glass" role="group" aria-label="Scenes"></div>
+        <details class="extras">
+          <summary>Presets and exact color</summary>
+          <div class="extra-panel glass">
+            <div id="presets" class="presets" role="group" aria-label="Color presets"></div>
+            <form id="custom-color" class="exact" novalidate>
+              <label for="color-code">Color code</label>
+              <input id="color-code" type="text" placeholder="#AE86CC" autocomplete="off" spellcheck="false" maxlength="7">
+              <button id="exact-preview" type="submit">Preview</button>
+            </form>
+            <p id="color-error" role="alert" hidden></p>
+          </div>
+        </details>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
